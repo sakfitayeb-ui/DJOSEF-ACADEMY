@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية التميز - رقم 1 في الجزائر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-login" id="adminLogin">
+        <div class="admin-form">
+            <h2>دخول المسؤول</h2>
+            <input type="text" id="adminUsername" placeholder="اسم المستخدم">
+            <input type="password" id="adminPassword" placeholder="كلمة المرور">
+            <button onclick="checkAdmin()">دخول</button>
+            <button onclick="hideAdminLogin()" class="btn-secondary">عودة للموقع</button>
+        </div>
+    </div>
+
+    <div class="admin-panel hidden" id="adminPanel">
+        <i class="fas fa-cog"></i> لوحة التحكم
+    </div>
+
+    <div class="admin-controls hidden" id="adminControls">
+        <h2>لوحة تحكم المالك</h2>
+        
+        <div class="control-tabs">
+            <button class="tab-btn active" onclick="openTab('courses-tab')">الدورات</button>
+            <button class="tab-btn" onclick="openTab('users-tab')">المستخدمين</button>
+            <button class="tab-btn" onclick="openTab('site-tab')">إعدادات الموقع</button>
+        </div>
+
+        <div id="courses-tab" class="tab-content active">
+            <h3>إدارة الدورات</h3>
+            <div class="form-group">
+                <input type="text" id="courseTitle" placeholder="عنوان الدورة">
+                <textarea id="courseDescription" placeholder="وصف الدورة"></textarea>
+                <input type="number" id="coursePrice" placeholder="سعر الدورة">
+                <input type="file" id="courseImage" accept="image/*">
+                <button onclick="addCourse()" class="btn-primary">إضافة دورة</button>
+            </div>
+            <div class="courses-list" id="coursesList"></div>
+        </div>
+        
+        <div id="users-tab" class="tab-content">
+            <h3>إدارة المستخدمين</h3>
+            <div class="form-group">
+                <input type="text" id="userName" placeholder="اسم المستخدم">
+                <input type="email" id="userEmail" placeholder="البريد الإلكتروني">
+                <input type="password" id="userPassword" placeholder="كلمة المرور">
+                <select id="userRole">
+                    <option value="student">طالب</option>
+                    <option value="teacher">معلم</option>
+                    <option value="admin">مسؤول</option>
+                </select>
+                <button onclick="addUser()" class="btn-primary">إضافة مستخدم</button>
+            </div>
+            <div class="users-list" id="usersList"></div>
+        </div>
+        
+        <div id="site-tab" class="tab-content">
+            <h3>تعديل الموقع</h3>
+            <div class="form-group">
+                <input type="text" id="siteTitle" placeholder="عنوان الموقع">
+                <input type="text" id="siteSloganInput" placeholder="شعار الموقع">
+                <textarea id="welcomeMessage" placeholder="رسالة الترحيب"></textarea>
+                <input type="color" id="primaryColor" value="#3498db">
+                <button onclick="updateSiteSettings()" class="btn-primary">حفظ التعديلات</button>
+            </div>
+        </div>
+        
+        <button onclick="hideAdminControls()" class="btn-secondary">إغلاق لوحة التحكم</button>
+    </div>
+
+    <div id="mainContent">
+        <header>
+            <div class="logo" id="siteLogo">أكاديمية <span>التميز</span></div>
+            <p id="siteSlogan">رقم 1 في الجزائر للتقوية الدراسية</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">عن الأكاديمية</a></li>
+                <li><a href="#courses">الدورات</a></li>
+                <li><a href="#teachers">المعلمون</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 id="welcomeTitle">أكاديمية التميز رقم 1 في الجزائر</h1>
+                <p id="welcomeText">نحو تفوق أكاديمي وتميز دراسي في جميع المواد</p>
+                <a href="#courses" class="btn">اكتشف دوراتنا</a>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <h2>لماذا أكاديمية التميز؟</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-trophy"></i>
+                    <h3>الأولى في الجزائر</h3>
+                    <p>نحن الأكاديمية الرائدة في مجال التقوية الدراسية على مستوى الوطن</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>خبراء متخصصون</h3>
+                    <p>فريقنا من المعلمين المؤهلين ذوي الخبرة الواسعة في جميع التخصصات</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>نتائج مضمونة</h3>
+                    <p>ضمان تحسن مستوى الطلاب وتحقيق أعلى النتائج في الامتحانات</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section courses" id="courses">
+            <h2>دوراتنا التعليمية</h2>
+            <div class="courses-container" id="coursesContainer">
+                <!-- سيتم إضافة الدورات ديناميكياً -->
+            </div>
+        </section>
+
+        <section class="section teachers" id="teachers">
+            <h2>معلمونا المتخصصون</h2>
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>أ. أحمد محمد</h3>
+                    <p>مدرس رياضيات بخبرة 15 سنة</p>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>أ. سارة عبدالله</h3>
+                    <p>مدرسة فيزياء حاصلة على ماجستير في التعليم</p>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>د. يوسف خالد</h3>
+                    <p>دكتوراه في الكيمياء ومتخصص في المناهج الدراسية</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <h2>اتصل بنا</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>اتصل بنا</h3>
+                        <p>0660969453</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>البريد الإلكتروني</h3>
+                        <p>info@academy.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-facebook"></i>
+                    <div>
+                        <h3>فيسبوك</h3>
+                        <p>DJOSEF ACADEMY</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <h3>انستغرام</h3>
+                        <p>DJOSEF_ACADEMY</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>جميع الحقوق محفوظة &copy; 2023 أكاديمية التميز - رقم 1 في الجزائر</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
